@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="450" y1="0" x2="450" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#EAF2FF"/><stop offset="1" stop-color="#F7FAFF"/></linearGradient>
+    <linearGradient id="wall" x1="450" y1="108" x2="450" y2="382" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF"/><stop offset="1" stop-color="#E9F0FB"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h900v470H0z"/>
+  <circle cx="739" cy="83" r="38" fill="#FFF" opacity=".85"/>
+  <path d="M0 304c116-30 221-18 328 5 132 28 236-27 350-13 86 10 151 29 222 7v167H0V304Z" fill="#DCEBFF"/>
+  <path d="M142 365h616v105H142z" fill="#BFD9F7"/>
+  <path d="M193 157h514v225H193z" fill="url(#wall)" stroke="#CFDCEE" stroke-width="3"/>
+  <path d="m163 163 287-91 287 91H163Z" fill="#4A78C9"/>
+  <path d="M177 161h546v21H177z" fill="#3968B4"/>
+  <path d="M237 204h426v42H237z" fill="#EFF5FF"/>
+  <path d="M253 216h24v18h-24z" fill="#4480DC"/><path d="M265 210v30m-15-15h30" stroke="#FFF" stroke-width="5" stroke-linecap="round"/>
+  <text x="294" y="232" fill="#34527F" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">COMISIÓN MÉDICA</text>
+  <path d="M236 269h112v113H236zM379 269h112v113H379zM522 269h112v113H522z" fill="#DDEBFC"/>
+  <path d="M249 280h86v86h-86zM392 280h86v86h-86zM535 280h86v86h-86z" fill="#B9D6F6"/>
+  <path d="M249 322h86m57 0h86m57 0h86" stroke="#FFF" stroke-width="8"/>
+  <path d="M414 382V283h72v99" fill="#4D79C2"/><path d="M435 302h30v42h-30z" fill="#D9E8FF"/>
+  <path d="M445 313v20m-10-10h20" stroke="#4D79C2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M93 380c0-43 18-68 41-68s41 25 41 68v52H93v-52Zm609 0c0-43 18-68 41-68s41 25 41 68v52h-82v-52Z" fill="#83B99E"/>
+  <path d="M115 392h37v40h-37zm610 0h37v40h-37z" fill="#69A989"/>
+  <path d="M0 431h900v39H0z" fill="#BDD7F4"/>
+  <path d="M35 431h830" stroke="#A3C5ED" stroke-width="4" stroke-dasharray="10 12"/>
+  <path d="M370 427c4-18 15-27 27-27s23 9 27 27" fill="#F0B57B"/><circle cx="397" cy="387" r="13" fill="#E7A875"/><path d="M371 428v28m52-28v28" stroke="#34527F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M495 427c4-18 15-27 27-27s23 9 27 27" fill="#6B91D1"/><circle cx="522" cy="387" r="13" fill="#DDA277"/><path d="M496 428v28m52-28v28" stroke="#466EA9" stroke-width="10" stroke-linecap="round"/>
+</svg>
