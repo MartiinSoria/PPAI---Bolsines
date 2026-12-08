@@ -1,226 +1,169 @@
-# PPAI Bolsines — Grupo par 8
+# Confluens
 
-Aplicación local para el **CU 28: Registrar recepción de bolsín**. La interfaz está hecha con React/Vite; el backend usa Node.js/Express; la persistencia local usa SQLite con Sequelize.
+<p align="center">
+  <strong>Gestión integral de eventos, desde la primera consulta hasta el cobro.</strong>
+</p>
 
-> Los registros incluidos por los scripts son datos ficticios de demostración, no datos reales.
+<p align="center">
+  Plataforma para organizar la operación de eventos de <strong>Los Abuelos Servicios Gastronómicos SRL</strong> — Hotel Dr. César Carman.
+</p>
 
-## Requisitos
+<p align="center">
+  <a href="https://confluens.vercel.app">Ver sitio</a> ·
+  <a href="docs/README.md">Documentación del proyecto</a>
+</p>
 
-- Git for Windows, para clonar el repositorio.
-- Node.js 22 recomendado. El proyecto también se verificó localmente con Node.js 26.13.0 y npm 11.20.0.
-- No hace falta instalar SQLite por separado: Sequelize crea y utiliza la base local.
-- Para la guía de Windows se usa PowerShell y `npm.cmd`, que evita errores de ejecución de `npm.ps1`.
+---
 
-## Clonar, instalar, cargar los datos e iniciar (Windows / PowerShell)
+## El proyecto
 
-Abrí PowerShell y ejecutá estos comandos:
+Confluens centraliza el ciclo de gestión de un evento en un solo lugar. El equipo puede recibir y dar seguimiento a consultas, preparar presupuestos, coordinar reservas y pagos, organizar la operación y consultar información para la gestión.
 
-```powershell
-git clone https://github.com/MartiinSoria/PPAI---Bolsines.git
-Set-Location PPAI---Bolsines
+Además, ofrece un sitio público para conocer los salones y servicios, y enviar solicitudes de presupuesto.
 
-node --version
-npm.cmd --version
+Es un proyecto académico de tesis para la carrera de **Analista en Sistemas (UTN)**, desarrollado junto a Los Abuelos Servicios Gastronómicos SRL.
 
-npm.cmd install
-npm.cmd --prefix server install
-npm.cmd --prefix client install
+## Funcionalidades
 
-npm.cmd --prefix server run db:seed
-npm.cmd --prefix server run db:seed:extra
+- **Sitio público:** presentación de salones y servicios, consulta y solicitud de presupuesto.
+- **Seguimiento comercial:** gestión de consultas, clientes y presupuestos.
+- **Eventos y agenda:** coordinación de eventos, fechas, salones y disponibilidad.
+- **Operación del evento:** servicios, personal, pagos y seguimiento de la actividad.
+- **Administración:** configuración de salones, servicios, precios y contenido público.
+- **Reportes y trazabilidad:** consulta de ingresos y registro de actividad relevante.
+- **Acceso seguro:** sesiones, permisos por rol y flujos de recuperación de contraseña y verificación del cliente.
 
-npm.cmd run dev
+## Cómo funciona
+
+```text
+Sitio público / Panel de gestión
+              │
+              ▼
+      API REST (Express)
+              │
+              ▼
+      PostgreSQL (Prisma)
 ```
 
-Cuando Vite indique que está listo, abrí [http://localhost:5173](http://localhost:5173). La API queda en [http://localhost:3001/api](http://localhost:3001/api); su endpoint de disponibilidad es [http://localhost:3001/api/health](http://localhost:3001/api/health).
+El sistema está organizado como un monorepo npm:
 
-Para detener ambos servidores, volvé a la terminal donde corre `npm.cmd run dev` y presioná `Ctrl+C`.
+| Ruta | Responsabilidad |
+| --- | --- |
+| `apps/web` | Aplicación web en React y Vite. Incluye el sitio público y el panel de gestión. |
+| `apps/api` | API REST en Express; contiene las reglas del servidor y es el único workspace que accede a la base de datos. |
+| `packages/shared` | Esquemas de validación y tipos compartidos entre la web y la API. |
+| `docs` | Documentación de dominio, arquitectura, modelo de datos y decisiones del proyecto. |
 
-### Qué hace cada comando
+### Tecnologías
 
-- `npm.cmd install`: instala la dependencia de desarrollo del proyecto raíz, que coordina el arranque de ambos servidores.
-- `npm.cmd --prefix server install`: instala Express, Sequelize, SQLite y Nodemon.
-- `npm.cmd --prefix client install`: instala React, Vite y los iconos.
-- `db:seed`: crea las comisiones, empleados, estados, tipos y bolsines de demostración iniciales; sólo carga el conjunto inicial si la base está vacía.
-- `db:seed:extra`: agrega hasta 20 bolsines adicionales —14 para Córdoba y 6 para la CMC— con remitos y documentación. Se puede repetir: omite los bolsines ya existentes.
-- `npm.cmd run dev`: inicia el backend y el frontend en una misma terminal.
+**Web:** React, TypeScript, Vite, Tailwind CSS, React Router y TanStack Query.
 
-### Si npm bloquea los scripts de dependencias nativas
+**API:** Node.js, Express, TypeScript, Zod y Swagger.
 
-Sólo si npm informa que bloqueó scripts de instalación, ejecutá:
+**Datos:** PostgreSQL y Prisma ORM.
 
-```powershell
-npm.cmd --prefix server install-scripts approve sqlite3
-npm.cmd --prefix server rebuild sqlite3
-npm.cmd --prefix client install-scripts approve esbuild
-npm.cmd --prefix client rebuild esbuild
-```
+**Calidad:** ESLint, Prettier y Vitest.
 
-Después podés volver a ejecutar la carga de datos y el arranque.
+## Empezar en local
 
-## Alternativa: Git Bash
+### Requisitos
 
-Si preferís Git Bash, los comandos equivalentes son:
+- Node.js **20.19 o superior** (versión del proyecto: `.nvmrc`).
+- npm, incluido con Node.js.
+- Docker Desktop o Docker Engine con Docker Compose.
+
+### Instalación
 
 ```bash
-git clone https://github.com/MartiinSoria/PPAI---Bolsines.git
-cd PPAI---Bolsines
-
-node --version
-npm --version
-
+git clone https://github.com/Confluens-team/Confluens.git
+cd Confluens
+cp .env.example .env
 npm install
-npm --prefix server install
-npm --prefix client install
-
-npm --prefix server run db:seed
-npm --prefix server run db:seed:extra
-
+npm run db:up
+npm run prisma:deploy -w @confluens/api
+npm run prisma:seed -w @confluens/api
 npm run dev
 ```
 
-Luego abrí <http://localhost:5173>. En Git Bash se escribe `npm`; en PowerShell de Windows, usá `npm.cmd`.
+La aplicación queda disponible en:
 
-## Base de datos y datos de demostración
+| Servicio | Dirección |
+| --- | --- |
+| Sitio y panel web | [http://localhost:5173](http://localhost:5173) |
+| Estado de la API | [http://localhost:3000/api/salud](http://localhost:3000/api/salud) |
+| Documentación interactiva de la API | [http://localhost:3000/api/docs](http://localhost:3000/api/docs) |
 
-La base se crea en `server/data/bolsines.sqlite`. El `.gitignore` excluye ese archivo, los archivos SQLite auxiliares, los directorios `node_modules`, `client/dist` y `.env`. Al clonar, cada integrante genera su propia base local con los dos comandos de seed.
+El archivo `.env.example` contiene los valores necesarios para desarrollo local. Copialo como `.env` y no subas ese archivo al repositorio.
 
-Las muestras tienen precintos como `P-080080`, números de bolsín, remitos y documentos con identificadores `D-...`. Los datos ficticios permiten probar destinos Córdoba y Comisión Médica Central. Para la redirección A5, seleccioná la sesión de la CMC en el selector de sesión.
+### Comandos útiles
 
-Si una base existente ya tiene el conjunto inicial, `db:seed` no lo duplica ni lo reinicia. Para agregar las muestras adicionales, ejecutá `npm.cmd --prefix server run db:seed:extra`.
-
-## Uso del caso de uso
-
-1. En **Inicio**, revisá la CM y el empleado de la sesión seleccionada.
-2. Abrí **Recepción de bolsines** y consultá los bolsines enviados al destino.
-3. Filtrá por números del precinto (no hace falta escribir `P-`) o por comisión médica de origen.
-4. Elegí un bolsín para abrir el detalle en el popup. Allí están los remitos y cada documentación con número, asunto y tipo.
-5. Seleccioná la opción de recepción. Para A3, A4 o A5, marcá los documentos afectados directamente en el detalle del remito.
-6. Continuá a la confirmación; allí se muestra el estado previsto para el bolsín y para cada documentación.
-7. Confirmá para guardar. **Bolsines recibidos** muestra el historial, responsable, estados, remitos y documentos asociados.
-
-La opción de notificación muestra el mensaje `notficacion enviada` como se pidió para la demostración. No se envía ningún correo; para producción se necesita configurar una integración real del CU 29.
-
-## Cómo se aplica State
-
-El patrón **State** está aplicado al ciclo de vida de **Documentación**. Una documentación guarda su estado actual como un objeto de una clase concreta, y las llamadas de transición se delegan a ese objeto. El comportamiento depende del estado vigente: por ejemplo, `registrarRecepcion()` está permitido desde `BolsinEnviado`; desde un estado que no lo implementa, se rechaza.
-
-### Archivos y responsabilidades
-
-- [`server/src/domain/estados/EstadosDocumentacion.js`](server/src/domain/estados/EstadosDocumentacion.js): define la clase base `EstadoDocumentacion`, las clases concretas de cada estado y el método `estadoPorNombre()` para reconstruir la instancia a partir del nombre persistido.
-- [`server/src/domain/entidades/Entidades.js`](server/src/domain/entidades/Entidades.js): la clase `documentacion` mantiene `actual`. Su método `registrarRecepcion(resultado)` delega en `this.actual.registrarRecepcion(resultado)` y reemplaza el estado actual por el que devuelve la transición. `aceptar(estado, responsableCE)` asigna el estado aceptado y el responsable al objeto de dominio.
-- [`server/src/domain/gestores/GestorRecepcionBolsin.js`](server/src/domain/gestores/GestorRecepcionBolsin.js): `registrarRecepcion()` coordina el caso de uso, crea cada documentación con su estado actual, llama a la transición y persiste el resultado y el historial dentro de una transacción.
-- [`server/src/persistence/database.js`](server/src/persistence/database.js): define los modelos Sequelize `Documentacion`, `Estado` y `CambioEstadoDocumentacion`, entre otros, y sus relaciones.
-
-La clase `Estado` de `Entidades.js` es el registro de estado usado por el dominio y la base; las clases `EstadoDocumentacion`, `BolsinEnviado`, etc. son los objetos de comportamiento del patrón State. No son lo mismo.
-
-### Clases concretas
-
-En `EstadosDocumentacion.js` se implementan estas clases de estado:
-
-- `Registrada`
-- `EnRemito`
-- `BolsinSaliente`
-- `BolsinEnviado`
-- `NoRecibida`
-- `DeBaja`
-- `RecibidaYRechazada`
-- `ParaRedirigir`
-- `RecibidaYAceptada`
-
-Los nombres de las clases JavaScript no llevan espacios; cada constructor asigna a `nombre` el nombre del estado del dominio. `EstadoDocumentacion` define las operaciones de la máquina. Si un estado no permite una operación, el método base lanza un error con `_noPermitida()` en lugar de cambiar el estado indebidamente.
-
-### Transiciones modeladas
-
-| Método de la máquina | Estado actual / clase | Próximo estado / clase | Relación con CU 28 |
-|---|---|---|---|
-| `new()` | Inicial | `Registrada` | Inicio de documentación; no se ejecuta al recibir |
-| `generarRemito()` | `Registrada` | `En remito` | Preparación previa; no se ejecuta al recibir |
-| `cancelar()` | `En remito` | `Registrada` | Cancelación de remito, no cancelación de la recepción actual |
-| `generarBolsin()` | `En remito` | `Bolsin Saliente` | Preparación previa |
-| `modificarBolsin()` | `Bolsin Saliente` | `En remito` | Fuera del CU 28 |
-| `eliminarBolsin()` | `Bolsin Saliente` | `En remito` | Fuera del CU 28 |
-| `retirarBolsin()` | `Bolsin Saliente` | `Bolsin enviado` | Transición previa que permite luego recibir |
-| `registrarRecepcion()` | `Bolsin enviado` / `BolsinEnviado` | `Recibida y aceptada`, `No recibida`, `Recibida y Rechazada` o `Para redirigir` | Transición central del CU 28; el destino depende de la opción elegida |
-| `registrarRevision()` | `No recibida` o `Recibida y Rechazada` | `Registrada` si la revisión es relevante | CU posterior, fuera del CU 28 |
-| `eliminar()` | `No recibida` | `De baja` | Fuera del CU 28 |
-
-En el flujo principal, el gestor invoca `actual.registrarRecepcion('aceptada')` y la clase `BolsinEnviado` devuelve `new RecibidaYAceptada()`. Para cada documento marcado en una alternativa devuelve el estado correspondiente: `'noRecibida'` → `NoRecibida`, `'rechazada'` → `RecibidaYRechazada`, `'redirigir'` → `ParaRedirigir`. Los documentos no marcados quedan aceptados.
-
-Después, el gestor busca el registro `Estado` cuyo nombre coincide con el estado devuelto, actualiza `Documentacion.estadoActualId` y `responsableId`, cierra el `CambioEstadoDocumentacion` anterior y crea uno nuevo con la hora, estado y responsable. Así, el objeto State decide la transición y la capa de persistencia guarda el estado actual y su historial.
-
-### Ejemplo explicado
-
-```text
-documentacion.actual = instancia de BolsinEnviado
-siguiente = documentacion.registrarRecepcion('aceptada')
+```bash
+npm run dev           # Web, API y paquete compartido en modo desarrollo
+npm run build         # Compila todos los workspaces
+npm run lint          # Ejecuta ESLint
+npm run typecheck     # Verifica los tipos de TypeScript
+npm run test          # Ejecuta las pruebas automatizadas
+npm run db:down       # Detiene la base local
 ```
 
-La llamada pasa de `documentacion` a su objeto actual `BolsinEnviado`. Ese objeto devuelve una instancia de `RecibidaYAceptada`; luego el gestor persiste el estado que indica `siguiente.nombre` y su cambio histórico. No hay un `switch` central que decida todas las transiciones.
+## Despliegue
 
-## Relación con el diagrama de secuencia
+La configuración del repositorio contempla **Neon** para PostgreSQL, **Render** para la API y **Vercel** para la web. La base local de Docker y las credenciales de producción se configuran por separado.
 
-La secuencia describe **quién participa y en qué orden se envían las llamadas**; la máquina de estados describe **qué transición de Documentación es válida desde cada estado**. El diagrama de secuencia que compartió el grupo no dibuja explícitamente el patrón State ni muestra las clases concretas `BolsinEnviado` y `RecibidaYAceptada`. State se agregó siguiendo la máquina de estados acordada con el docente, dentro de la secuencia general del CU 28.
+### 1. Base de datos en Neon
 
-El flujo principal queda organizado así:
+Crear una base PostgreSQL 16 en la región `sa-east-1` y configurar estas variables:
 
-1. El Encargado inicia el registro en la pantalla.
-2. La pantalla solicita al gestor el usuario de `Actual:Sesion` y muestra su comisión médica.
-3. El gestor busca bolsines enviados cuyo destino sea esa comisión y prepara los datos de origen y precinto.
-4. Al elegir un bolsín, el gestor obtiene los remitos y recorre sus `detalleRemito`, `documentacion` y `TipoDocumentacion` para mostrar número, asunto y tipo.
-5. El encargado selecciona la opción de recepción y confirma en la pantalla.
-6. La pantalla envía la confirmación al gestor. Éste vuelve a comprobar que el bolsín siga enviado al destino correcto.
-7. Dentro de la transacción, el gestor cambia el bolsín a `Recibido en CM destino`, registra el empleado y crea el `CambioEstadoBolsin`.
-8. Recorre los remitos y los actualiza a `Recibido y Aceptado` o `Recibido y Aceptado Parcial`, según el contenido.
-9. Recorre cada documentación y delega la transición al State vigente; actualiza el responsable y guarda `CambioEstadoDocumentacion`.
-10. Al terminar la transacción, invoca el adaptador de notificación del CU 29. En esta versión sólo se muestra el mensaje de demostración; no se envía correo.
+| Variable | Conexión | Uso |
+| --- | --- | --- |
+| `DATABASE_URL` | Pooled (el host incluye `-pooler`) | Conexión de la API en ejecución |
+| `DIRECT_URL` | Directa (sin `-pooler`) | Migraciones de Prisma |
 
-La estructura conserva los nombres de participantes que indicó el grupo: `PantallaRecepccionBolsin`, `GestorRecepcionBolsin`, `Sesion` (instancia `Actual`), `Empleado` (instancia `logueado`), `Bolsin`, `CambioEstadoBolsin`, `Estado`, `Remito`, `detalleRemito`, `documentacion`, `TipoDocumentacion` y `CambioEstadoDocumentacion`. El modelo de dominio también nombra `TipoDocumento`; el código conserva ambos nombres sobre la misma entidad para no duplicar datos.
+Para desplegar migraciones y cargar el catálogo inicial desde una terminal Bash:
 
-## Alternativos incluidos
-
-- **A1:** no hay bolsines enviados para el destino.
-- **A2:** el precinto buscado no tiene coincidencias.
-- **A3:** se marca la documentación faltante; ésta pasa a `No recibida` y el remito afectado queda parcial.
-- **A4:** se marca documentación que no corresponde; pasa a `Recibida y Rechazada` y el remito afectado queda parcial.
-- **A5:** se marca documentación para redirigir; pasa a `Para redirigir`, se registra el área y el remito queda parcial. Sólo aplica a la CMC.
-- **A6:** volver desde la confirmación no guarda cambios.
-- **Cancelación:** cerrar o cancelar antes de confirmar no persiste cambios.
-
-La ERS no precisa el estado del remito para A4/A5. Se usa el criterio acordado por el grupo: queda parcial si al menos una documentación no resulta aceptada.
-
-## Arquitectura y estructura
-
-```text
-client/
-  src/App.jsx                         interfaz React del CU 28
-  src/styles.css                      estilos
-  public/comision-medica.svg           ilustración local
-server/
-  src/boundary/PantallaRecepccionBolsin.js  rutas Express
-  src/domain/entidades/Entidades.js         entidades y métodos del dominio
-  src/domain/estados/EstadosDocumentacion.js clases State
-  src/domain/gestores/GestorRecepcionBolsin.js coordinación del caso de uso
-  src/persistence/database.js               modelos y asociaciones Sequelize
-  src/integrations/NotificadorRecepcion.js   adaptador de notificación de demostración
-  src/seed.js                                conjunto inicial ficticio
-  src/seedExtra.js                           bolsines de muestra adicionales
-  data/                                      SQLite local, se crea al sembrar
+```bash
+DIRECT_URL="<url-directa>" npm run prisma:deploy -w @confluens/api
+DATABASE_URL="<url-pooled>" npm run prisma:seed -w @confluens/api
 ```
 
-## Decisiones y limitaciones de la entrega
+El seed de una base remota carga el catálogo inicial. Para crear usuarios del personal, usar el comando interactivo; la contraseña se solicita en la terminal y se almacena como hash:
 
-- El grupo eligió JavaScript, React, Node.js/Express, SQLite y Sequelize. La consigna menciona Python o Java con soporte de la cátedra; puede requerirse explicar JavaScript en la defensa.
-- La ERS pide una base espejada en AWS; esta versión usa SQLite local por decisión del grupo.
-- La ERS describe notificación con Microsoft Graph; esta versión no usa Graph ni envía correo.
-- No se incluye CU 36 ni seguimiento GPS.
-- La aplicación espera la API en puerto `3001` y Vite en `5173`. Si ya hay otra instancia ejecutándose, detenela con `Ctrl+C` antes de iniciar ésta. Si `5173` está ocupado, Vite podría elegir otro puerto, pero el CORS local está configurado para `5173`.
+```bash
+DATABASE_URL="<url-pooled>" npm run usuario:crear -w @confluens/api
+```
 
-## Referencia rápida de scripts
+### 2. API en Render
 
-| Comando | Función |
-|---|---|
-| `npm.cmd run dev` | Inicia frontend y backend |
-| `npm.cmd --prefix server run db:seed` | Carga las muestras iniciales en una base vacía |
-| `npm.cmd --prefix server run db:seed:extra` | Agrega bolsines de muestra sin duplicar los existentes |
-| `npm.cmd --prefix client run build` | Genera el build de producción del frontend |
+Crear un servicio desde el Blueprint del repositorio (`render.yaml`). Configurar `DATABASE_URL`, `DIRECT_URL` y `FRONTEND_URL` con la URL pública de Vercel. El Blueprint genera `JWT_SECRET` y define el health check en `/api/salud`.
+
+El plan gratuito de Render puede suspender el servicio después de un período sin actividad; la primera solicitud posterior puede tardar en responder.
+
+### 3. Web en Vercel
+
+Importar el repositorio en Vercel y definir `VITE_API_URL` con la URL base de Render, sin `/api` al final. La configuración de build y las rutas de la SPA ya están declaradas en `vercel.json`.
+
+Como ambas aplicaciones necesitan conocer la URL pública de la otra, el orden de configuración es:
+
+1. Desplegar la web en Vercel para obtener su URL.
+2. Configurar esa URL como `FRONTEND_URL` en Render y desplegar la API.
+3. Configurar la URL de Render en `VITE_API_URL` en Vercel y volver a desplegar la web.
+
+Las variables `VITE_*` se incorporan durante el build. Si cambiás `VITE_API_URL`, es necesario generar un nuevo despliegue.
+
+## Documentación y contribución
+
+- [Guía de documentación](docs/README.md): dónde encontrar cada tema del proyecto.
+- [Dominio del negocio](docs/producto/dominio.md): entidades, estados y reglas de negocio.
+- [Arquitectura](docs/tecnico/arquitectura.md): capas y límites entre módulos.
+- [Modelo de datos](docs/tecnico/modelo-datos.md): esquema y relaciones principales.
+- [Guía para contribuir](AGENTS.md): ramas, commits, convenciones y validaciones antes de abrir un PR.
+
+Antes de proponer un cambio, revisá las convenciones y reglas de dominio vigentes. Los aportes se integran mediante pull request hacia `develop`.
+
+## Equipo
+
+Desarrollado por el equipo de **Confluens** como proyecto de tesis de **Analista en Sistemas (UTN)**, en colaboración con **Los Abuelos Servicios Gastronómicos SRL**.
+
+---
+
+<p align="center"><sub>Confluens · Organización clara para cada evento.</sub></p>
